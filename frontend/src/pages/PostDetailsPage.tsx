@@ -73,7 +73,10 @@ const PostDetailsPage = () => {
 
   const handleAddComment = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!commentText.trim()) return;
+    if (commentText.trim().length < 2) {
+      alert("Comment must be at least 2 characters long.");
+      return;
+    }
 
     setIsSubmittingComment(true);
     try {
