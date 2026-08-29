@@ -29,7 +29,7 @@ const PostItem: React.FC<PostItemProps> = ({
       <div className="w-24 h-24 bg-gray-700 rounded flex-shrink-0 flex items-center justify-center overflow-hidden border border-gray-600">
         {image ? (
           <img
-            src={`http://localhost:3000/${image}`}
+            src={`http://localhost:3000/uploads/${image}`}
             alt={title}
             className="w-full h-full object-cover"
           />

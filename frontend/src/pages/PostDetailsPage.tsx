@@ -169,7 +169,7 @@ const PostDetailsPage = () => {
         {post.image ? (
           <div className="rounded overflow-hidden border border-gray-700 max-h-96 flex justify-center bg-black/40">
             <img
-              src={`http://localhost:3000/${post.image}`}
+              src={`http://localhost:3000/uploads/${post.image}`}
               alt={post.title}
               className="object-contain max-h-96"
             />

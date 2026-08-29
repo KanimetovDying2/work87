@@ -44,7 +44,7 @@ const run = async () => {
     user: user2._id,
     title: "Second Post with Image by Alice",
     description: null,
-    image: "thrillpill.jpg",
+    image: "uploads/",
     datetime: new Date(Date.now() - 100000).toISOString(),
   });
   await post2.save();

@@ -11,8 +11,17 @@ postsRouter.get("/posts", async (req, res, next) => {
   try {
     const posts = await Post.find()
       .sort({ datetime: -1 })
-      .populate("user", "username");
-    return res.send(posts);
+      .populate("user", "username")
+      .lean();
+
+    const postsWithCommentsCount = await Promise.all(
+      posts.map(async (post) => {
+        const commentsCount = await Comment.countDocuments({ post: post._id });
+        return { ...post, commentsCount };
+      }),
+    );
+
+    return res.send(postsWithCommentsCount);
   } catch (e) {
     return next(e);
   }
